@@ -1,0 +1,694 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScholarAI — Quiz &amp; Progress Tracker</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#2563EB',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#495C95',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#ACBFFF',
+        'light-on-secondary-container': '#394C84',
+        'light-tertiary': '#943700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BC4800',
+        'light-on-tertiary-container': '#FFEDE6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E2ED',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C6D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B4C5FF',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#182D63',
+        'dark-secondary-container': '#33467E',
+        'dark-on-secondary-container': '#A4B6F5',
+        'dark-tertiary': '#FFB596',
+        'dark-on-tertiary': '#581E00',
+        'dark-tertiary-container': '#BC4800',
+        'dark-on-tertiary-container': '#FFEDE6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E2ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F27',
+        'dark-surface-container-high': '#282A32',
+        'dark-surface-container-highest': '#32343D',
+        'dark-on-surface': '#E1E2ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E1E2ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#0053DB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'code': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'code-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(141, 144, 160, 0.25); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(141, 144, 160, 0.45); }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary-container dark:selection:bg-dark-primary-container selection:text-light-on-primary-container dark:selection:text-dark-on-primary-container">
+
+  <div id="app-shell" class="min-h-screen flex bg-light-surface dark:bg-dark-surface">
+    <div id="sidebar-backdrop" class="fixed inset-0 z-30 bg-black/50 hidden md:hidden" aria-hidden="true"></div>
+
+    <aside id="sidebar" aria-label="Study workspace navigation" class="fixed md:sticky top-0 left-0 z-40 h-screen w-[264px] shrink-0 flex flex-col justify-between bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-r border-light-outline-variant/40 dark:border-dark-outline-variant/40 transition-transform duration-surface-enter ease-surface-enter -translate-x-full md:translate-x-0">
+      <div class="flex flex-col flex-1 min-h-0">
+        <div class="flex items-center justify-between px-gutter-md py-3.5">
+          <a href="/" class="inline-flex items-center gap-2 text-light-on-surface dark:text-dark-on-surface hover:opacity-90 rounded-lg px-1 py-0.5">
+            <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" style="font-variation-settings: 'FILL' 1;">school</span>
+            <span class="font-headline text-title-md tracking-tight">ScholarAI</span>
+          </a>
+
+          <div class="flex items-center gap-1">
+            <a href="/" aria-label="Search conversations" class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+              <span class="material-symbols-outlined text-[18px]">search</span>
+            </a>
+            <button id="collapse-sidebar-btn" type="button" aria-label="Toggle sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+              <span class="material-symbols-outlined text-[18px]">dock_to_right</span>
+            </button>
+          </div>
+        </div>
+
+        <nav class="px-gutter-sm flex flex-col gap-0.5" aria-label="Primary tools">
+          <a href="/" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_square</span>
+            <span>New chat</span>
+          </a>
+
+          <a href="/study-hub.html" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+            <span>Study Hub</span>
+          </a>
+
+          <a href="/study-lab.html" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
+            <span>AI Study Lab</span>
+          </a>
+
+          <a href="/quiz-progress.html" aria-current="page" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">quiz</span>
+            <span>Quiz &amp; Progress</span>
+          </a>
+
+          <a href="/profile-settings.html" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span>Profile &amp; Settings</span>
+          </a>
+        </nav>
+
+        <div class="flex-1 overflow-y-auto px-gutter-sm py-gutter-md flex flex-col gap-gutter-lg">
+          <section aria-labelledby="pinned-heading">
+            <h2 id="pinned-heading" class="px-3 mb-1.5 font-label text-label-md text-light-outline dark:text-dark-outline">Saved Chats</h2>
+            <ul id="sidebar-saved-chats" class="flex flex-col gap-0.5"></ul>
+          </section>
+        </div>
+      </div>
+
+      <div class="p-gutter-sm border-t border-light-outline-variant/30 dark:border-dark-outline-variant/30 flex flex-col gap-gutter-sm">
+        <a href="/profile-settings.html" class="flex items-center gap-2.5 px-2 py-1.5 rounded-lg hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors">
+          <div data-profile-initials class="w-8 h-8 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface flex items-center justify-center font-label text-label-md shrink-0">AR</div>
+          <div class="min-w-0 flex-1">
+            <p data-profile-name class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface truncate">Alex Rivera</p>
+            <p data-profile-tier class="font-body text-body-sm text-light-outline dark:text-dark-outline truncate">Student · Free</p>
+          </div>
+        </a>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 min-h-screen flex flex-col bg-light-surface dark:bg-dark-surface">
+      <header class="sticky top-0 z-20 flex items-center justify-between px-gutter-md md:px-gutter-lg py-3 bg-light-surface/95 dark:bg-dark-surface/95 border-b border-light-outline-variant/30 dark:border-dark-outline-variant/30">
+        <div class="flex items-center gap-2">
+          <button id="expand-sidebar-btn" type="button" aria-label="Open sidebar" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+          <span class="font-title text-title-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap">Quiz &amp; Progress</span>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <button id="theme-toggle-btn" type="button" aria-label="Toggle light or dark theme" class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <span data-theme-icon class="material-symbols-outlined text-[18px]">light_mode</span>
+          </button>
+          <a href="/" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant px-3.5 py-1.5 font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chat_bubble</span>
+            <span>Tutor Chat</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 px-gutter-md md:px-gutter-xl py-gutter-lg">
+        <div class="max-w-5xl mx-auto flex flex-col gap-gutter-xl">
+
+          <section class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-1">
+              <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+                Quiz &amp; Progress Tracker
+              </h1>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                Monitor your mastery across enrolled subjects and drill exam-style questions with instant step-by-step feedback.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button id="ai-generate-quiz-btn" type="button" class="inline-flex items-center justify-center gap-2 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface px-4 py-2.5 font-label text-label-lg hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change shrink-0">
+                <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">auto_awesome</span>
+                <span id="ai-gen-label">Generate AI Quiz</span>
+              </button>
+              <button id="reset-quiz-top-btn" type="button" class="inline-flex items-center justify-center gap-2 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container px-5 py-2.5 font-label text-label-lg transition-colors duration-state-change hover:opacity-90 shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+                <span>Restart Quiz</span>
+              </button>
+            </div>
+          </section>
+
+          <div id="quiz-status-banner" class="hidden rounded-lg px-4 py-2.5 font-body text-body-sm"></div>
+
+          <section aria-label="Study progress summary" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+            <article class="h-full rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Overall Mastery</span>
+                <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary">trending_up</span>
+              </div>
+              <div class="flex items-baseline gap-2">
+                <span id="metric-mastery" class="font-display text-display-lg-mobile text-light-on-surface dark:text-dark-on-surface tabular-nums">0%</span>
+                <span class="font-body text-body-sm text-success tabular-nums">Persisted live</span>
+              </div>
+              <p class="font-body text-body-sm text-light-outline dark:text-dark-outline tabular-nums">Answer quizzes below to grow mastery</p>
+            </article>
+
+            <article class="h-full rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Quiz Accuracy</span>
+                <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary">check_circle</span>
+              </div>
+              <div class="flex items-baseline gap-2">
+                <span id="metric-accuracy" class="font-display text-display-lg-mobile text-light-on-surface dark:text-dark-on-surface tabular-nums">0%</span>
+                <span id="metric-accuracy-count" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">0 / 0 correct</span>
+              </div>
+              <p class="font-body text-body-sm text-light-outline dark:text-dark-outline">Saved to your study workspace</p>
+            </article>
+
+            <article class="h-full rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Study Mode</span>
+                <span class="material-symbols-outlined text-[20px] text-warning">local_fire_department</span>
+              </div>
+              <div class="flex items-baseline gap-2">
+                <span class="font-display text-display-lg-mobile text-light-on-surface dark:text-dark-on-surface tabular-nums">Active</span>
+              </div>
+              <p class="font-body text-body-sm text-light-outline dark:text-dark-outline">Practice questions &amp; AI drills</p>
+            </article>
+          </section>
+
+          <section aria-labelledby="course-mastery-heading" class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 id="course-mastery-heading" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+                Subject Mastery
+              </h2>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Click a subject to filter quiz questions</span>
+            </div>
+
+            <div id="course-progress-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-stretch"></div>
+          </section>
+
+          <section aria-labelledby="quiz-runner-heading" class="flex flex-col gap-gutter-md pb-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+              <h2 id="quiz-runner-heading" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+                Interactive Practice Quiz
+              </h2>
+
+              <div id="quiz-filter-chips" class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter quiz by subject"></div>
+            </div>
+
+            <article id="quiz-card" class="rounded-xl bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span id="quiz-course-tag" class="inline-flex items-center rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container px-3 py-1 font-label text-label-md">
+                    MATH 240
+                  </span>
+                  <span id="quiz-progress-label" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+                    Question 1 of 4
+                  </span>
+                </div>
+
+                <span id="quiz-session-score" class="font-label text-label-md text-light-primary dark:text-dark-primary tabular-nums">
+                  Session: 0 / 0
+                </span>
+              </header>
+
+              <p id="quiz-question-text" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface max-w-prose text-pretty">
+                Loading question...
+              </p>
+
+              <div id="quiz-options-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+
+              <div id="quiz-feedback-box" class="hidden rounded-lg p-gutter-md flex flex-col gap-1">
+                <p id="quiz-feedback-title" class="font-title text-title-sm"></p>
+                <p id="quiz-feedback-body" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface"></p>
+              </div>
+
+              <footer class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40">
+                <span id="quiz-hint-text" class="font-body text-body-sm text-light-outline dark:text-dark-outline">
+                  Select an option to check your answer and update mastery.
+                </span>
+
+                <button id="next-question-btn" type="button" disabled class="inline-flex items-center gap-1.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container disabled:bg-light-surface-container-highest dark:disabled:bg-dark-surface-container-highest disabled:text-light-on-surface-variant dark:disabled:text-dark-on-surface-variant px-5 py-2 font-label text-label-md transition-colors duration-state-change disabled:cursor-not-allowed hover:opacity-90 shrink-0 whitespace-nowrap">
+                  <span id="next-question-label">Next question</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </button>
+              </footer>
+            </article>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/shared.js"></script>
+  <script>
+    (function () {
+      const { apiFetch, escapeHtml, setupSidebarShell, syncProfileHeaderAndTheme, setupThemeToggleButton, loadSidebarPinnedLinks } = window.ScholarShared;
+
+      const courses = [
+        { code: 'MATH 240', name: 'Linear Algebra', topic: 'Eigenvalues & Diagonalization', pct: 0 },
+        { code: 'BIO 204', name: 'Cell Biology', topic: 'Oxidative Phosphorylation & ATP', pct: 0 },
+        { code: 'CS 301', name: 'Algorithms', topic: 'Dynamic Programming & Graph BFS', pct: 0 },
+        { code: 'CHEM 212', name: 'Organic Chemistry', topic: 'SN1 / SN2 Reaction Mechanisms', pct: 0 }
+      ];
+
+      let questionBank = [
+        {
+          course: 'MATH 240',
+          question: 'For a 2×2 matrix A with eigenvalues λ₁ = 5 and λ₂ = 2, what is the trace of A?',
+          options: ['3', '7', '10', '2.5'],
+          correctIndex: 1,
+          explanation: 'The trace of a matrix equals the sum of its eigenvalues: 5 + 2 = 7.'
+        },
+        {
+          course: 'BIO 204',
+          question: 'Where does the electron transport chain establish the proton gradient used by ATP synthase in eukaryotes?',
+          options: ['Cytosol', 'Outer mitochondrial membrane', 'Inner mitochondrial membrane', 'Mitochondrial matrix'],
+          correctIndex: 2,
+          explanation: 'Complexes I, III, and IV pump H⁺ across the inner mitochondrial membrane into the intermembrane space, driving ATP synthase.'
+        },
+        {
+          course: 'CS 301',
+          question: 'What is the time complexity of Breadth-First Search (BFS) on a graph with V vertices and E edges using an adjacency list?',
+          options: ['O(V)', 'O(E log V)', 'O(V + E)', 'O(V²)'],
+          correctIndex: 2,
+          explanation: 'BFS visits each vertex once and inspects each edge at most twice, yielding O(V + E) time.'
+        },
+        {
+          course: 'CHEM 212',
+          question: 'Which mechanism dominates when 2-bromobutane reacts with NaCN in DMSO?',
+          options: ['SN1 with racemization', 'SN2 with inversion of configuration', 'E1 elimination', 'No reaction'],
+          correctIndex: 1,
+          explanation: 'NaCN is a strong nucleophile and DMSO is polar aprotic—classic SN2 conditions with stereochemical inversion.'
+        }
+      ];
+
+      const state = {
+        filterCourse: 'ALL',
+        currentIndex: 0,
+        sessionCorrect: 0,
+        sessionAnswered: 0,
+        totalCorrect: 0,
+        totalAnswered: 0,
+        answeredCurrent: false
+      };
+
+      const courseGrid = document.getElementById('course-progress-grid');
+      const filterChipsRow = document.getElementById('quiz-filter-chips');
+      const quizCourseTag = document.getElementById('quiz-course-tag');
+      const quizProgressLabel = document.getElementById('quiz-progress-label');
+      const quizSessionScore = document.getElementById('quiz-session-score');
+      const quizQuestionText = document.getElementById('quiz-question-text');
+      const quizOptionsGrid = document.getElementById('quiz-options-grid');
+      const quizFeedbackBox = document.getElementById('quiz-feedback-box');
+      const quizFeedbackTitle = document.getElementById('quiz-feedback-title');
+      const quizFeedbackBody = document.getElementById('quiz-feedback-body');
+      const nextQuestionBtn = document.getElementById('next-question-btn');
+      const nextQuestionLabel = document.getElementById('next-question-label');
+      const metricAccuracy = document.getElementById('metric-accuracy');
+      const metricAccuracyCount = document.getElementById('metric-accuracy-count');
+      const metricMastery = document.getElementById('metric-mastery');
+      const statusBanner = document.getElementById('quiz-status-banner');
+      const aiGenBtn = document.getElementById('ai-generate-quiz-btn');
+      const aiGenLabel = document.getElementById('ai-gen-label');
+
+      setupSidebarShell();
+      setupThemeToggleButton('theme-toggle-btn');
+      syncProfileHeaderAndTheme();
+      loadSidebarPinnedLinks('sidebar-saved-chats');
+
+      function showBanner(msg, isError) {
+        statusBanner.textContent = msg;
+        statusBanner.className = 'rounded-lg px-4 py-2.5 font-body text-body-sm ' +
+          (isError ? 'bg-light-error-container/30 dark:bg-dark-error-container/30 text-light-error dark:text-dark-error' : 'bg-success/15 text-success');
+      }
+
+      function getFilteredQuestions() {
+        if (state.filterCourse === 'ALL') return questionBank;
+        return questionBank.filter((q) => q.course === state.filterCourse);
+      }
+
+      function renderCourses() {
+        courseGrid.innerHTML = '';
+        courses.forEach(function (c) {
+          const isSelected = state.filterCourse === c.code;
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'h-full text-left rounded-lg bg-light-surface-container dark:bg-dark-surface-container border p-gutter-md flex flex-col justify-between gap-3 transition-colors duration-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high ' +
+            (isSelected ? 'border-light-primary dark:border-dark-primary' : 'border-light-outline-variant/60 dark:border-dark-outline-variant/60');
+
+          card.innerHTML =
+            '<div class="flex items-start justify-between gap-2">' +
+              '<div>' +
+                '<h3 class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">' + escapeHtml(c.code + ' · ' + c.name) + '</h3>' +
+                '<p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5">' + escapeHtml(c.topic) + '</p>' +
+              '</div>' +
+              '<span class="font-title text-title-sm text-light-primary dark:text-dark-primary tabular-nums">' + c.pct + '%</span>' +
+            '</div>' +
+            '<div class="flex flex-col gap-1.5">' +
+              '<div class="w-full h-2 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest overflow-hidden">' +
+                '<div class="h-full rounded-full bg-light-primary-container dark:bg-dark-primary-container" style="width: ' + c.pct + '%;"></div>' +
+              '</div>' +
+              '<div class="flex items-center justify-between font-body text-body-sm text-light-outline dark:text-dark-outline">' +
+                '<span>Mastery score</span>' +
+                '<span class="text-light-primary dark:text-dark-primary">Practice →</span>' +
+              '</div>' +
+            '</div>';
+
+          card.addEventListener('click', () => setFilter(c.code));
+          courseGrid.appendChild(card);
+        });
+      }
+
+      function renderFilterChips() {
+        filterChipsRow.innerHTML = '';
+        ['ALL', 'MATH 240', 'BIO 204', 'CS 301', 'CHEM 212'].forEach(function (f) {
+          const active = state.filterCourse === f;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.className = 'rounded-full px-3.5 py-1.5 font-label text-label-md border transition-colors duration-state-change ' +
+            (active
+              ? 'bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container border-transparent'
+              : 'bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border-light-outline-variant/60 dark:border-dark-outline-variant/60 hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high');
+          btn.textContent = f === 'ALL' ? 'All Subjects' : f;
+          btn.addEventListener('click', () => setFilter(f));
+          filterChipsRow.appendChild(btn);
+        });
+      }
+
+      function setFilter(courseCode) {
+        state.filterCourse = courseCode;
+        state.currentIndex = 0;
+        renderCourses();
+        renderFilterChips();
+        renderQuestion();
+      }
+
+      function updateMetrics() {
+        const acc = state.totalAnswered > 0 ? Math.round((state.totalCorrect / state.totalAnswered) * 100) : 0;
+        metricAccuracy.textContent = acc + '%';
+        metricAccuracyCount.textContent = state.totalCorrect + ' / ' + state.totalAnswered + ' correct';
+
+        const avgMastery = Math.round(courses.reduce((sum, c) => sum + c.pct, 0) / courses.length);
+        metricMastery.textContent = avgMastery + '%';
+      }
+
+      function applyProgressPayload(progress) {
+        if (!progress) return;
+        state.totalCorrect = progress.totalCorrect || 0;
+        state.totalAnswered = progress.totalAnswered || 0;
+        const mastery = progress.courseMastery || {};
+        courses.forEach((c) => {
+          c.pct = Number(mastery[c.code] || 0);
+        });
+        renderCourses();
+        updateMetrics();
+      }
+
+      function renderQuestion() {
+        const list = getFilteredQuestions();
+        state.answeredCurrent = false;
+        quizFeedbackBox.classList.add('hidden');
+        nextQuestionBtn.disabled = true;
+
+        if (state.currentIndex >= list.length) {
+          quizCourseTag.textContent = state.filterCourse === 'ALL' ? 'All Subjects' : state.filterCourse;
+          quizProgressLabel.textContent = 'Completed';
+          quizSessionScore.textContent = 'Session: ' + state.sessionCorrect + ' / ' + state.sessionAnswered;
+          quizQuestionText.textContent = 'Quiz complete! You scored ' + state.sessionCorrect + ' out of ' + state.sessionAnswered + ' in this session.';
+          quizOptionsGrid.innerHTML = '';
+          nextQuestionLabel.textContent = 'Restart quiz';
+          nextQuestionBtn.disabled = false;
+          return;
+        }
+
+        const q = list[state.currentIndex];
+        quizCourseTag.textContent = q.course;
+        quizProgressLabel.textContent = 'Question ' + (state.currentIndex + 1) + ' of ' + list.length;
+        quizSessionScore.textContent = 'Session: ' + state.sessionCorrect + ' / ' + state.sessionAnswered;
+        quizQuestionText.textContent = q.question;
+        nextQuestionLabel.textContent = (state.currentIndex === list.length - 1) ? 'Finish quiz' : 'Next question';
+
+        quizOptionsGrid.innerHTML = '';
+        const letters = ['A', 'B', 'C', 'D'];
+        q.options.forEach(function (opt, idx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'text-left rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container px-4 py-3 flex items-center gap-3 font-body text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-bright dark:hover:bg-dark-surface-bright transition-colors duration-state-change';
+          btn.innerHTML = '<span class="w-6 h-6 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center justify-center font-label text-label-sm shrink-0">' + letters[idx] + '</span>' +
+                          '<span>' + escapeHtml(opt) + '</span>';
+
+          btn.addEventListener('click', async function () {
+            if (state.answeredCurrent) return;
+            state.answeredCurrent = true;
+            state.sessionAnswered += 1;
+
+            const allBtns = quizOptionsGrid.querySelectorAll('button');
+            allBtns.forEach(function (b) {
+              b.disabled = true;
+              b.classList.add('opacity-70');
+            });
+            btn.classList.remove('opacity-70');
+
+            const isCorrect = (idx === q.correctIndex);
+            if (isCorrect) {
+              state.sessionCorrect += 1;
+              btn.classList.add('border-success', 'text-success');
+              quizFeedbackBox.className = 'rounded-lg p-gutter-md flex flex-col gap-1 bg-success/15';
+              quizFeedbackTitle.className = 'font-title text-title-sm text-success';
+              quizFeedbackTitle.textContent = 'Correct!';
+            } else {
+              btn.classList.add('border-light-error', 'dark:border-dark-error', 'text-light-error', 'dark:text-dark-error');
+              if (allBtns[q.correctIndex]) {
+                allBtns[q.correctIndex].classList.remove('opacity-70');
+                allBtns[q.correctIndex].classList.add('border-success', 'text-success');
+              }
+              quizFeedbackBox.className = 'rounded-lg p-gutter-md flex flex-col gap-1 bg-light-error-container/30 dark:bg-dark-error-container/30';
+              quizFeedbackTitle.className = 'font-title text-title-sm text-light-error dark:text-dark-error';
+              quizFeedbackTitle.textContent = 'Not quite — review the concept below:';
+            }
+
+            quizFeedbackBody.textContent = q.explanation;
+            quizFeedbackBox.classList.remove('hidden');
+            quizSessionScore.textContent = 'Session: ' + state.sessionCorrect + ' / ' + state.sessionAnswered;
+            nextQuestionBtn.disabled = false;
+
+            try {
+              const { progress } = await apiFetch('/api/quiz-progress', {
+                method: 'POST',
+                body: JSON.stringify({ course: q.course, isCorrect }),
+              });
+              applyProgressPayload(progress);
+            } catch {
+              // ignore
+            }
+          });
+
+          quizOptionsGrid.appendChild(btn);
+        });
+      }
+
+      nextQuestionBtn.addEventListener('click', function () {
+        const list = getFilteredQuestions();
+        if (state.currentIndex >= list.length) {
+          state.currentIndex = 0;
+          state.sessionCorrect = 0;
+          state.sessionAnswered = 0;
+        } else {
+          state.currentIndex += 1;
+        }
+        renderQuestion();
+      });
+
+      document.getElementById('reset-quiz-top-btn').addEventListener('click', function () {
+        state.currentIndex = 0;
+        state.sessionCorrect = 0;
+        state.sessionAnswered = 0;
+        renderQuestion();
+      });
+
+      aiGenBtn.addEventListener('click', async function () {
+        aiGenBtn.disabled = true;
+        aiGenLabel.textContent = 'Generating...';
+        try {
+          const course = state.filterCourse === 'ALL' ? 'MATH 240, BIO 204, CS 301, CHEM 212' : state.filterCourse;
+          const { questions } = await apiFetch('/api/quiz/generate', {
+            method: 'POST',
+            body: JSON.stringify({ course }),
+          });
+          if (Array.isArray(questions) && questions.length > 0) {
+            questionBank = questions.map((q) => ({
+              course: state.filterCourse === 'ALL' ? (q.course || 'STEM') : state.filterCourse,
+              question: q.question,
+              options: q.options,
+              correctIndex: Number(q.correctIndex) || 0,
+              explanation: q.explanation,
+            }));
+            state.currentIndex = 0;
+            state.sessionCorrect = 0;
+            state.sessionAnswered = 0;
+            renderQuestion();
+            showBanner('Generated ' + questions.length + ' fresh AI practice questions.', false);
+          }
+        } catch (err) {
+          showBanner(err.message || 'Could not generate AI quiz questions.', true);
+        } finally {
+          aiGenBtn.disabled = false;
+          aiGenLabel.textContent = 'Generate AI Quiz';
+        }
+      });
+
+      async function init() {
+        renderCourses();
+        renderFilterChips();
+        renderQuestion();
+        try {
+          const { progress } = await apiFetch('/api/quiz-progress');
+          applyProgressPayload(progress);
+        } catch {
+          updateMetrics();
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body></html>

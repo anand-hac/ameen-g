@@ -1,0 +1,615 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScholarAI — Study Hub &amp; Flashcards</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#2563EB',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#495C95',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#ACBFFF',
+        'light-on-secondary-container': '#394C84',
+        'light-tertiary': '#943700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BC4800',
+        'light-on-tertiary-container': '#FFEDE6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E2ED',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C6D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B4C5FF',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#182D63',
+        'dark-secondary-container': '#33467E',
+        'dark-on-secondary-container': '#A4B6F5',
+        'dark-tertiary': '#FFB596',
+        'dark-on-tertiary': '#581E00',
+        'dark-tertiary-container': '#BC4800',
+        'dark-on-tertiary-container': '#FFEDE6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E2ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F27',
+        'dark-surface-container-high': '#282A32',
+        'dark-surface-container-highest': '#32343D',
+        'dark-on-surface': '#E1E2ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E1E2ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#0053DB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'code': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'code-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(141, 144, 160, 0.25); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(141, 144, 160, 0.45); }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary-container dark:selection:bg-dark-primary-container selection:text-light-on-primary-container dark:selection:text-dark-on-primary-container">
+
+  <div id="app-shell" class="min-h-screen flex bg-light-surface dark:bg-dark-surface">
+    <div id="sidebar-backdrop" class="fixed inset-0 z-30 bg-black/50 hidden md:hidden" aria-hidden="true"></div>
+
+    <aside id="sidebar" aria-label="Study workspace navigation" class="fixed md:sticky top-0 left-0 z-40 h-screen w-[264px] shrink-0 flex flex-col justify-between bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-r border-light-outline-variant/40 dark:border-dark-outline-variant/40 transition-transform duration-surface-enter ease-surface-enter -translate-x-full md:translate-x-0">
+      <div class="flex flex-col flex-1 min-h-0">
+        <div class="flex items-center justify-between px-gutter-md py-3.5">
+          <a href="/" class="inline-flex items-center gap-2 text-light-on-surface dark:text-dark-on-surface hover:opacity-90 rounded-lg px-1 py-0.5">
+            <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" style="font-variation-settings: 'FILL' 1;">school</span>
+            <span class="font-headline text-title-md tracking-tight">ScholarAI</span>
+          </a>
+
+          <div class="flex items-center gap-1">
+            <a href="/" aria-label="Search conversations" class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+              <span class="material-symbols-outlined text-[18px]">search</span>
+            </a>
+            <button id="collapse-sidebar-btn" type="button" aria-label="Toggle sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+              <span class="material-symbols-outlined text-[18px]">dock_to_right</span>
+            </button>
+          </div>
+        </div>
+
+        <nav class="px-gutter-sm flex flex-col gap-0.5" aria-label="Primary tools">
+          <a href="/" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_square</span>
+            <span>New chat</span>
+          </a>
+
+          <a href="/study-hub.html" aria-current="page" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">menu_book</span>
+            <span>Study Hub</span>
+          </a>
+
+          <a href="/study-lab.html" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
+            <span>AI Study Lab</span>
+          </a>
+
+          <a href="/quiz-progress.html" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">quiz</span>
+            <span>Quiz &amp; Progress</span>
+          </a>
+
+          <a href="/profile-settings.html" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span>Profile &amp; Settings</span>
+          </a>
+        </nav>
+
+        <div class="flex-1 overflow-y-auto px-gutter-sm py-gutter-md flex flex-col gap-gutter-lg">
+          <section aria-labelledby="pinned-heading">
+            <h2 id="pinned-heading" class="px-3 mb-1.5 font-label text-label-md text-light-outline dark:text-dark-outline">Saved Chats</h2>
+            <ul id="sidebar-saved-chats" class="flex flex-col gap-0.5"></ul>
+          </section>
+        </div>
+      </div>
+
+      <div class="p-gutter-sm border-t border-light-outline-variant/30 dark:border-dark-outline-variant/30 flex flex-col gap-gutter-sm">
+        <a href="/profile-settings.html" class="flex items-center gap-2.5 px-2 py-1.5 rounded-lg hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+          <div data-profile-initials class="w-8 h-8 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface flex items-center justify-center font-label text-label-md shrink-0">AR</div>
+          <div class="min-w-0 flex-1">
+            <p data-profile-name class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface truncate">Alex Rivera</p>
+            <p data-profile-tier class="font-body text-body-sm text-light-outline dark:text-dark-outline truncate">Student · Free</p>
+          </div>
+        </a>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 min-h-screen flex flex-col bg-light-surface dark:bg-dark-surface">
+      <header class="sticky top-0 z-20 flex items-center justify-between px-gutter-md md:px-gutter-lg py-3 bg-light-surface/95 dark:bg-dark-surface/95 border-b border-light-outline-variant/30 dark:border-dark-outline-variant/30">
+        <div class="flex items-center gap-2">
+          <button id="expand-sidebar-btn" type="button" aria-label="Open sidebar" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+          <span class="font-title text-title-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap">Study Hub</span>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <button id="theme-toggle-btn" type="button" aria-label="Toggle light or dark theme" class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <span data-theme-icon class="material-symbols-outlined text-[18px]">light_mode</span>
+          </button>
+          <a href="/" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant px-3.5 py-1.5 font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chat_bubble</span>
+            <span>Tutor Chat</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 px-gutter-md md:px-gutter-xl py-gutter-lg">
+        <div class="max-w-5xl mx-auto flex flex-col gap-gutter-xl pb-12">
+
+          <section class="flex flex-col gap-1">
+            <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+              Flashcards, Focus Timer &amp; Deadlines
+            </h1>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+              Drill active-recall flashcards, run a timed Pomodoro study block, and check off upcoming assignments.
+            </p>
+          </section>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+
+            <section aria-labelledby="flashcards-heading" class="lg:col-span-2 rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary">style</span>
+                  <h2 id="flashcards-heading" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">
+                    Active Recall Flashcards
+                  </h2>
+                </div>
+                <span id="deck-counter" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+                  Card 1 of 4 · 0 mastered
+                </span>
+              </div>
+
+              <div id="deck-filter-row" class="flex flex-wrap items-center gap-2"></div>
+
+              <button id="flashcard-surface" type="button" aria-label="Flip flashcard" class="w-full min-h-[200px] rounded-xl bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col items-center justify-center text-center gap-3 hover:bg-light-surface-bright dark:hover:bg-dark-surface-bright transition-colors duration-state-change cursor-pointer">
+                <span id="flashcard-side-badge" class="inline-flex items-center rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container px-2.5 py-0.5 font-label text-label-sm">
+                  MATH 240 · Prompt
+                </span>
+                <p id="flashcard-text" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface max-w-prose text-balance">
+                  Loading card...
+                </p>
+                <span class="font-body text-body-sm text-light-outline dark:text-dark-outline">
+                  Click card to flip
+                </span>
+              </button>
+
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <button id="card-review-btn" type="button" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface px-4 py-2 font-label text-label-md hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change whitespace-nowrap">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">replay</span>
+                  <span>Review again</span>
+                </button>
+
+                <button id="card-mastered-btn" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container px-5 py-2 font-label text-label-md hover:opacity-90 transition-opacity duration-state-change whitespace-nowrap">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+                  <span>Got it</span>
+                </button>
+              </div>
+            </section>
+
+            <section aria-labelledby="timer-heading" class="rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary">timer</span>
+                  <h2 id="timer-heading" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">
+                    Focus Timer
+                  </h2>
+                </div>
+                <span id="timer-mode-badge" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Focus Block</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <button id="mode-focus-btn" type="button" class="rounded-lg bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container py-1.5 font-label text-label-md transition-colors duration-state-change">
+                  25m Focus
+                </button>
+                <button id="mode-break-btn" type="button" class="rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant py-1.5 font-label text-label-md transition-colors duration-state-change">
+                  5m Break
+                </button>
+              </div>
+
+              <div class="py-4 flex flex-col items-center justify-center gap-1 rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant/40 dark:border-dark-outline-variant/40">
+                <span id="timer-display" class="font-code text-display-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">
+                  25:00
+                </span>
+                <span id="timer-status-text" class="font-body text-body-sm text-light-outline dark:text-dark-outline">
+                  Ready for deep study
+                </span>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button id="timer-toggle-btn" type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container py-2 font-label text-label-md hover:opacity-90 transition-opacity duration-state-change">
+                  <span id="timer-toggle-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+                  <span id="timer-toggle-label">Start</span>
+                </button>
+                <button id="timer-reset-btn" type="button" aria-label="Reset timer" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]">refresh</span>
+                </button>
+              </div>
+            </section>
+          </div>
+
+          <section aria-labelledby="deadlines-heading" class="rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary">event_upcoming</span>
+                <h2 id="deadlines-heading" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">
+                  Upcoming Assignments &amp; Exams
+                </h2>
+              </div>
+              <span id="tasks-remaining-label" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+                0 pending
+              </span>
+            </div>
+
+            <form id="add-task-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+              <input id="new-task-input" type="text" placeholder="Add assignment or exam (e.g., PHYS 210 Lab 3 · Due Fri)..." class="flex-1 rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline px-3.5 py-2 font-body text-body-md focus:outline-none focus:ring-2 focus:ring-light-primary dark:focus:ring-dark-primary">
+              <button type="submit" class="inline-flex items-center justify-center gap-1.5 rounded-lg bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container px-4 py-2 font-label text-label-md hover:opacity-90 transition-opacity duration-state-change shrink-0 whitespace-nowrap">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                <span>Add deadline</span>
+              </button>
+            </form>
+
+            <ul id="deadlines-list" class="flex flex-col divide-y divide-light-outline-variant/40 dark:divide-dark-outline-variant/40"></ul>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/shared.js"></script>
+  <script>
+    (function () {
+      const { apiFetch, setupSidebarShell, syncProfileHeaderAndTheme, setupThemeToggleButton, loadSidebarPinnedLinks } = window.ScholarShared;
+
+      setupSidebarShell();
+      setupThemeToggleButton('theme-toggle-btn');
+      syncProfileHeaderAndTheme();
+      loadSidebarPinnedLinks('sidebar-saved-chats');
+
+      const flashcards = [
+        { course: 'MATH 240', front: 'How do you find the eigenvalues of a square matrix A?', back: 'Solve the characteristic equation det(A - λI) = 0 for λ.' },
+        { course: 'BIO 204', front: 'What is the final electron acceptor in the mitochondrial electron transport chain?', back: 'Molecular oxygen (O₂), which combines with electrons and H⁺ to form H₂O.' },
+        { course: 'CS 301', front: 'Which two properties must a problem satisfy for Dynamic Programming?', back: 'Optimal substructure and overlapping subproblems.' },
+        { course: 'CHEM 212', front: 'What stereochemical outcome occurs in an SN2 reaction?', back: 'Complete inversion of configuration (Walden inversion) via backside attack.' }
+      ];
+
+      const deckState = { filter: 'ALL', index: 0, flipped: false, masteredCount: 0 };
+
+      const deckFilterRow = document.getElementById('deck-filter-row');
+      const deckCounter = document.getElementById('deck-counter');
+      const flashcardSurface = document.getElementById('flashcard-surface');
+      const flashcardSideBadge = document.getElementById('flashcard-side-badge');
+      const flashcardText = document.getElementById('flashcard-text');
+
+      function getDeck() {
+        if (deckState.filter === 'ALL') return flashcards;
+        return flashcards.filter((c) => c.course === deckState.filter);
+      }
+
+      function renderDeckFilters() {
+        deckFilterRow.innerHTML = '';
+        ['ALL', 'MATH 240', 'BIO 204', 'CS 301', 'CHEM 212'].forEach(function (f) {
+          const active = deckState.filter === f;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'rounded-full px-3 py-1 font-label text-label-md border transition-colors duration-state-change ' +
+            (active
+              ? 'bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container border-transparent'
+              : 'bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant border-light-outline-variant/60 dark:border-dark-outline-variant/60');
+          btn.textContent = f === 'ALL' ? 'All Decks' : f;
+          btn.addEventListener('click', function () {
+            deckState.filter = f;
+            deckState.index = 0;
+            deckState.flipped = false;
+            renderDeckFilters();
+            renderCard();
+          });
+          deckFilterRow.appendChild(btn);
+        });
+      }
+
+      function renderCard() {
+        const deck = getDeck();
+        const card = deck[deckState.index % deck.length];
+        deckCounter.textContent = 'Card ' + ((deckState.index % deck.length) + 1) + ' of ' + deck.length + ' · ' + deckState.masteredCount + ' mastered';
+        flashcardSideBadge.textContent = card.course + (deckState.flipped ? ' · Answer' : ' · Prompt');
+        flashcardText.textContent = deckState.flipped ? card.back : card.front;
+      }
+
+      flashcardSurface.addEventListener('click', function () {
+        deckState.flipped = !deckState.flipped;
+        renderCard();
+      });
+
+      document.getElementById('card-review-btn').addEventListener('click', function () {
+        deckState.index += 1;
+        deckState.flipped = false;
+        renderCard();
+      });
+
+      document.getElementById('card-mastered-btn').addEventListener('click', function () {
+        deckState.masteredCount += 1;
+        deckState.index += 1;
+        deckState.flipped = false;
+        renderCard();
+      });
+
+      let timerSeconds = 25 * 60;
+      let timerInterval = null;
+      let timerMode = 'focus';
+      const timerDisplay = document.getElementById('timer-display');
+      const timerStatusText = document.getElementById('timer-status-text');
+      const timerModeBadge = document.getElementById('timer-mode-badge');
+      const timerToggleBtn = document.getElementById('timer-toggle-btn');
+      const timerToggleIcon = document.getElementById('timer-toggle-icon');
+      const timerToggleLabel = document.getElementById('timer-toggle-label');
+      const modeFocusBtn = document.getElementById('mode-focus-btn');
+      const modeBreakBtn = document.getElementById('mode-break-btn');
+
+      function formatTime(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+      }
+
+      function stopTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        timerToggleIcon.textContent = 'play_arrow';
+        timerToggleLabel.textContent = 'Start';
+      }
+
+      function setTimerMode(mode) {
+        stopTimer();
+        timerMode = mode;
+        timerSeconds = mode === 'focus' ? 25 * 60 : 5 * 60;
+        timerDisplay.textContent = formatTime(timerSeconds);
+        timerModeBadge.textContent = mode === 'focus' ? 'Focus Block' : 'Short Break';
+        timerStatusText.textContent = mode === 'focus' ? 'Ready for deep study' : 'Take a quick breather';
+
+        if (mode === 'focus') {
+          modeFocusBtn.className = 'rounded-lg bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container py-1.5 font-label text-label-md transition-colors duration-state-change';
+          modeBreakBtn.className = 'rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant py-1.5 font-label text-label-md transition-colors duration-state-change';
+        } else {
+          modeBreakBtn.className = 'rounded-lg bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container py-1.5 font-label text-label-md transition-colors duration-state-change';
+          modeFocusBtn.className = 'rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant py-1.5 font-label text-label-md transition-colors duration-state-change';
+        }
+      }
+
+      modeFocusBtn.addEventListener('click', () => setTimerMode('focus'));
+      modeBreakBtn.addEventListener('click', () => setTimerMode('break'));
+
+      timerToggleBtn.addEventListener('click', function () {
+        if (timerInterval) {
+          stopTimer();
+          timerStatusText.textContent = 'Paused';
+        } else {
+          timerToggleIcon.textContent = 'pause';
+          timerToggleLabel.textContent = 'Pause';
+          timerStatusText.textContent = timerMode === 'focus' ? 'Studying in progress...' : 'Break in progress...';
+          timerInterval = setInterval(function () {
+            if (timerSeconds > 0) {
+              timerSeconds -= 1;
+              timerDisplay.textContent = formatTime(timerSeconds);
+            } else {
+              stopTimer();
+              timerStatusText.textContent = 'Session complete!';
+            }
+          }, 1000);
+        }
+      });
+
+      document.getElementById('timer-reset-btn').addEventListener('click', () => setTimerMode(timerMode));
+
+      let tasks = [];
+      const deadlinesList = document.getElementById('deadlines-list');
+      const tasksRemainingLabel = document.getElementById('tasks-remaining-label');
+      const addTaskForm = document.getElementById('add-task-form');
+      const newTaskInput = document.getElementById('new-task-input');
+
+      function renderTasks() {
+        deadlinesList.innerHTML = '';
+        const pending = tasks.filter((t) => !t.done).length;
+        tasksRemainingLabel.textContent = pending + ' pending';
+
+        tasks.forEach(function (t) {
+          const li = document.createElement('li');
+          li.className = 'py-3 flex items-center justify-between gap-3';
+
+          const left = document.createElement('label');
+          left.className = 'flex items-center gap-3 cursor-pointer flex-1 min-w-0';
+
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = t.done;
+          cb.className = 'w-4 h-4 rounded-sm border-light-outline dark:border-dark-outline text-light-primary-container dark:text-dark-primary-container bg-transparent focus:ring-light-primary dark:focus:ring-dark-primary';
+          cb.addEventListener('change', async function () {
+            t.done = cb.checked;
+            renderTasks();
+            await apiFetch('/api/deadlines/' + encodeURIComponent(t.id), {
+              method: 'PATCH',
+              body: JSON.stringify({ done: t.done }),
+            });
+          });
+
+          const textWrap = document.createElement('span');
+          textWrap.className = 'font-body text-body-md truncate ' + (t.done ? 'line-through text-light-outline dark:text-dark-outline' : 'text-light-on-surface dark:text-dark-on-surface');
+          textWrap.textContent = t.title;
+
+          left.appendChild(cb);
+          left.appendChild(textWrap);
+
+          const rightWrap = document.createElement('div');
+          rightWrap.className = 'flex items-center gap-2 shrink-0';
+
+          const dueSpan = document.createElement('span');
+          dueSpan.className = 'font-label text-label-sm ' + (t.done ? 'text-success' : 'text-light-on-surface-variant dark:text-dark-on-surface-variant');
+          dueSpan.textContent = t.done ? 'Done' : t.due;
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.ariaLabel = 'Delete deadline';
+          delBtn.className = 'inline-flex items-center justify-center w-6 h-6 rounded-md text-light-outline dark:text-dark-outline hover:text-light-error dark:hover:text-dark-error';
+          delBtn.innerHTML = '<span class="material-symbols-outlined text-[15px]">close</span>';
+          delBtn.addEventListener('click', async function () {
+            await apiFetch('/api/deadlines/' + encodeURIComponent(t.id), { method: 'DELETE' });
+            tasks = tasks.filter((x) => x.id !== t.id);
+            renderTasks();
+          });
+
+          rightWrap.appendChild(dueSpan);
+          rightWrap.appendChild(delBtn);
+
+          li.appendChild(left);
+          li.appendChild(rightWrap);
+          deadlinesList.appendChild(li);
+        });
+      }
+
+      addTaskForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const val = newTaskInput.value.trim();
+        if (!val) return;
+        const { deadline } = await apiFetch('/api/deadlines', {
+          method: 'POST',
+          body: JSON.stringify({ title: val, due: 'Due Next Week' }),
+        });
+        tasks.unshift(deadline);
+        newTaskInput.value = '';
+        renderTasks();
+      });
+
+      async function init() {
+        renderDeckFilters();
+        renderCard();
+        try {
+          const { deadlines } = await apiFetch('/api/deadlines');
+          tasks = deadlines || [];
+          renderTasks();
+        } catch {
+          renderTasks();
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body></html>

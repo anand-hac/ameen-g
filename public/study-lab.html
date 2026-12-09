@@ -1,0 +1,487 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScholarAI — AI Study Lab</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#2563EB',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#495C95',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#ACBFFF',
+        'light-on-secondary-container': '#394C84',
+        'light-tertiary': '#943700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BC4800',
+        'light-on-tertiary-container': '#FFEDE6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E2ED',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C6D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B4C5FF',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#182D63',
+        'dark-secondary-container': '#33467E',
+        'dark-on-secondary-container': '#A4B6F5',
+        'dark-tertiary': '#FFB596',
+        'dark-on-tertiary': '#581E00',
+        'dark-tertiary-container': '#BC4800',
+        'dark-on-tertiary-container': '#FFEDE6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E2ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F27',
+        'dark-surface-container-high': '#282A32',
+        'dark-surface-container-highest': '#32343D',
+        'dark-on-surface': '#E1E2ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E1E2ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#0053DB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'code': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'code-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(141, 144, 160, 0.25); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(141, 144, 160, 0.45); }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary-container dark:selection:bg-dark-primary-container selection:text-light-on-primary-container dark:selection:text-dark-on-primary-container">
+
+  <div id="app-shell" class="min-h-screen flex bg-light-surface dark:bg-dark-surface">
+
+    <div id="sidebar-backdrop" class="fixed inset-0 z-30 bg-black/50 hidden md:hidden" aria-hidden="true"></div>
+
+    <aside id="sidebar" aria-label="Study workspace navigation" class="fixed md:sticky top-0 left-0 z-40 h-screen w-[264px] shrink-0 flex flex-col justify-between bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-r border-light-outline-variant/40 dark:border-dark-outline-variant/40 transition-transform duration-surface-enter ease-surface-enter -translate-x-full md:translate-x-0">
+      <div class="flex flex-col flex-1 min-h-0">
+        <div class="flex items-center justify-between px-gutter-md py-3.5">
+          <a href="/" class="inline-flex items-center gap-2 text-light-on-surface dark:text-dark-on-surface hover:opacity-90 rounded-lg px-1 py-0.5">
+            <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" style="font-variation-settings: 'FILL' 1;">school</span>
+            <span class="font-headline text-title-md tracking-tight">ScholarAI</span>
+          </a>
+
+          <div class="flex items-center gap-1">
+            <a href="/" aria-label="Tutor Chat" class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+              <span class="material-symbols-outlined text-[18px]">chat_bubble</span>
+            </a>
+            <button id="collapse-sidebar-btn" type="button" aria-label="Toggle sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+              <span class="material-symbols-outlined text-[18px]">dock_to_right</span>
+            </button>
+          </div>
+        </div>
+
+        <nav class="px-gutter-sm flex flex-col gap-0.5" aria-label="Primary tools">
+          <a href="/" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_square</span>
+            <span>Tutor Chat</span>
+          </a>
+
+          <a href="/study-lab.html" aria-current="page" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">hub</span>
+            <span>AI Study Lab</span>
+          </a>
+
+          <a href="/study-hub.html" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+            <span>Study Hub</span>
+          </a>
+
+          <a href="/quiz-progress.html" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">quiz</span>
+            <span>Quiz &amp; Progress</span>
+          </a>
+
+          <a href="/profile-settings.html" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span>Profile &amp; Settings</span>
+          </a>
+        </nav>
+
+        <div class="flex-1 overflow-y-auto px-gutter-sm py-gutter-md flex flex-col gap-gutter-lg">
+          <section aria-labelledby="saved-heading">
+            <h2 id="saved-heading" class="px-3 mb-1.5 font-label text-label-md text-light-outline dark:text-dark-outline">Saved Chats</h2>
+            <ul id="sidebar-saved-chats" class="flex flex-col gap-0.5"></ul>
+          </section>
+        </div>
+      </div>
+
+      <div class="p-gutter-sm border-t border-light-outline-variant/30 dark:border-dark-outline-variant/30 flex flex-col gap-gutter-sm">
+        <a href="/profile-settings.html" class="flex items-center gap-2.5 px-2 py-1.5 rounded-lg hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors">
+          <div data-profile-initials class="w-8 h-8 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface flex items-center justify-center font-label text-label-md shrink-0">AR</div>
+          <div class="min-w-0 flex-1">
+            <p data-profile-name class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface truncate">Alex Rivera</p>
+            <p data-profile-tier class="font-body text-body-sm text-light-outline dark:text-dark-outline truncate">Student · Free</p>
+          </div>
+        </a>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 min-h-screen flex flex-col bg-light-surface dark:bg-dark-surface">
+      <header class="sticky top-0 z-20 flex items-center justify-between px-gutter-md md:px-gutter-lg py-3 bg-light-surface/95 dark:bg-dark-surface/95 border-b border-light-outline-variant/30 dark:border-dark-outline-variant/30">
+        <div class="flex items-center gap-2">
+          <button id="expand-sidebar-btn" type="button" aria-label="Open sidebar" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+          <span class="font-title text-title-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">AI Study Lab</span>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <button id="theme-toggle-btn" type="button" aria-label="Toggle light or dark theme" class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+            <span data-theme-icon class="material-symbols-outlined text-[18px]">light_mode</span>
+          </button>
+          <a href="/" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant px-3.5 py-1.5 font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high whitespace-nowrap">
+            <span class="material-symbols-outlined text-[16px]">chat_bubble</span>
+            <span>Tutor Chat</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 px-gutter-md md:px-gutter-xl py-gutter-lg">
+        <div class="max-w-5xl mx-auto flex flex-col gap-gutter-lg pb-12">
+
+          <section class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-1">
+              <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">AI Study Lab</h1>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Generate visual mind maps, simulate timed exams, detect conceptual weaknesses, and predict optimal revision schedules.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="AI Study Lab tools">
+              <button type="button" role="tab" data-lab-tab="mindmap" class="lab-tab-btn inline-flex items-center gap-2 rounded-full px-4 py-2 font-label text-label-md border transition-colors">
+                <span class="material-symbols-outlined text-[17px]">hub</span>
+                <span>Mind Map Generator</span>
+              </button>
+              <button type="button" role="tab" data-lab-tab="exam" class="lab-tab-btn inline-flex items-center gap-2 rounded-full px-4 py-2 font-label text-label-md border transition-colors">
+                <span class="material-symbols-outlined text-[17px]">assignment</span>
+                <span>AI Exam Simulator</span>
+              </button>
+              <button type="button" role="tab" data-lab-tab="weakness" class="lab-tab-btn inline-flex items-center gap-2 rounded-full px-4 py-2 font-label text-label-md border transition-colors">
+                <span class="material-symbols-outlined text-[17px]">troubleshoot</span>
+                <span>Weakness Detector</span>
+              </button>
+              <button type="button" role="tab" data-lab-tab="revision" class="lab-tab-btn inline-flex items-center gap-2 rounded-full px-4 py-2 font-label text-label-md border transition-colors">
+                <span class="material-symbols-outlined text-[17px]">event_repeat</span>
+                <span>Smart Revision Predictor</span>
+              </button>
+            </div>
+          </section>
+
+          <section id="panel-mindmap" class="lab-panel flex flex-col gap-gutter-lg">
+            <div class="rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">AI Mind Map Generator</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Enter any subject or paste notes to build an interactive concept hierarchy.</p>
+              </div>
+
+              <form id="mindmap-form" class="flex flex-col gap-3">
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input id="mindmap-topic-input" type="text" required placeholder="e.g., Cellular Respiration, Newton's Laws, Dynamic Programming..." class="flex-1 rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant px-3.5 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary dark:focus:ring-dark-primary">
+                  <button id="mindmap-generate-btn" type="submit" class="inline-flex items-center justify-center gap-2 rounded-lg bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container px-5 py-2 font-label text-label-md hover:opacity-90 shrink-0">
+                    <span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+                    <span>Generate Mind Map</span>
+                  </button>
+                </div>
+                <textarea id="mindmap-notes-input" rows="2" placeholder="Optional: paste lecture notes to map specific concepts..." class="w-full rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant px-3.5 py-2 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary dark:focus:ring-dark-primary"></textarea>
+              </form>
+              <div id="mindmap-error" class="hidden rounded-lg bg-light-error-container/30 dark:bg-dark-error-container/30 px-3.5 py-2 font-body text-body-sm text-light-error dark:text-dark-error"></div>
+            </div>
+
+            <div id="mindmap-workspace" class="hidden grid-cols-1 lg:grid-cols-3 gap-gutter-md">
+              <div class="lg:col-span-2 rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-4 flex flex-col gap-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span id="mindmap-title-badge" class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">Mind Map</span>
+                  <button id="mindmap-download-svg" type="button" class="inline-flex items-center gap-1 rounded-full border border-light-outline-variant dark:border-dark-outline-variant px-3 py-1 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+                    <span class="material-symbols-outlined text-[15px]">download</span>
+                    <span>Export SVG</span>
+                  </button>
+                </div>
+                <div id="mindmap-svg-host" class="w-full overflow-x-auto rounded-lg bg-light-surface-container/40 dark:bg-dark-surface-container/40 min-h-[380px] flex items-center justify-center"></div>
+              </div>
+
+              <div class="rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md flex flex-col justify-between gap-4">
+                <div class="flex flex-col gap-2">
+                  <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">Concept Inspector</span>
+                  <h3 id="node-detail-title" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Click any node</h3>
+                  <p id="node-detail-body" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Select a branch or subtopic on the mind map to inspect its key takeaway.</p>
+                </div>
+                <a id="node-ask-tutor-link" href="/" class="hidden inline-flex items-center justify-center gap-1.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container px-4 py-2 font-label text-label-md hover:opacity-90">
+                  <span class="material-symbols-outlined text-[16px]">chat_bubble</span>
+                  <span>Explain in Tutor Chat</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md flex flex-col gap-3">
+              <h3 class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">Saved Mind Maps</h3>
+              <div id="saved-mindmaps-list" class="flex flex-wrap gap-2">
+                <span class="font-body text-body-sm text-light-outline dark:text-dark-outline">No saved mind maps yet.</span>
+              </div>
+            </div>
+          </section>
+
+          <section id="panel-exam" class="lab-panel hidden flex-col gap-gutter-lg">
+            <div id="exam-setup-card" class="rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">AI Exam Simulator</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Simulate timed exam conditions with AI-authored questions, flagging, grading, and saved analytics.</p>
+              </div>
+
+              <form id="exam-setup-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <label class="sm:col-span-2 flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Subject or Exam Scope</span>
+                  <input id="exam-subject-input" type="text" required placeholder="e.g., Organic Chemistry SN1/SN2, Calculus Integration..." class="rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant px-3 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                </label>
+
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Difficulty</span>
+                  <select id="exam-difficulty-select" class="rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant px-3 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                    <option value="High School">High School</option>
+                    <option value="Undergraduate" selected>Undergraduate</option>
+                    <option value="Graduate / Advanced">Graduate / Advanced</option>
+                  </select>
+                </label>
+
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="flex flex-col gap-1">
+                    <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Questions</span>
+                    <select id="exam-count-select" class="rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant px-2.5 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                      <option value="3">3</option>
+                      <option value="5" selected>5</option>
+                      <option value="8">8</option>
+                      <option value="10">10</option>
+                    </select>
+                  </label>
+                  <label class="flex flex-col gap-1">
+                    <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Minutes</span>
+                    <select id="exam-minutes-select" class="rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant px-2.5 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                      <option value="5">5m</option>
+                      <option value="10" selected>10m</option>
+                      <option value="20">20m</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div class="sm:col-span-2 lg:col-span-4 flex justify-end pt-1">
+                  <button id="exam-start-btn" type="submit" class="inline-flex items-center gap-2 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container px-5 py-2.5 font-label text-label-md hover:opacity-90">
+                    <span class="material-symbols-outlined text-[18px]">play_arrow</span>
+                    <span>Start Simulated Exam</span>
+                  </button>
+                </div>
+              </form>
+              <div id="exam-error" class="hidden rounded-lg bg-light-error-container/30 dark:bg-dark-error-container/30 px-3.5 py-2 font-body text-body-sm text-light-error dark:text-dark-error"></div>
+            </div>
+
+            <div id="exam-runner-card" class="hidden rounded-xl bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40">
+                <div>
+                  <h3 id="exam-runner-title" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Practice Exam</h3>
+                  <span id="exam-runner-meta" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Question 1 of 5</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span id="exam-timer-badge" class="inline-flex items-center gap-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant px-3.5 py-1 font-code text-label-lg text-light-primary dark:text-dark-primary tabular-nums">
+                    <span class="material-symbols-outlined text-[16px]">timer</span>
+                    <span id="exam-timer-text">10:00</span>
+                  </span>
+                  <button id="exam-submit-btn" type="button" class="rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container px-4 py-1.5 font-label text-label-md hover:opacity-90">Submit Exam</button>
+                </div>
+              </div>
+
+              <div id="exam-nav-pills" class="flex flex-wrap items-center gap-1.5"></div>
+
+              <div class="flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                  <span id="exam-q-topic" class="inline-flex items-center rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container px-2.5 py-0.5 font-label text-label-sm">Topic</span>
+                  <button id="exam-flag-btn" type="button" class="inline-flex items-center gap-1 rounded-full border border-light-outline-variant dark:border-dark-outline-variant px-3 py-1 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    <span class="material-symbols-outlined text-[15px]">flag</span>
+                    <span>Flag</span>
+                  </button>
+                </div>
+                <p id="exam-q-text" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface"></p>
+                <div id="exam-options-grid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+              </div>
+
+              <div class="flex items-center justify-between pt-2 border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40">
+                <button id="exam-prev-btn" type="button" class="rounded-full border border-light-outline-variant dark:border-dark-outline-variant px-4 py-1.5 font-label text-label-md text-light-on-surface dark:text-dark-on-surface disabled:opacity-40">Previous</button>
+                <button id="exam-next-btn" type="button" class="rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant px-4 py-1.5 font-label text-label-md text-light-on-surface dark:text-dark-on-surface disabled:opacity-40">Next</button>
+              </div>
+            </div>
+
+            <div id="exam-results-card" class="hidden rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg flex-col gap-gutter-md"></div>
+
+            <div class="rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md flex flex-col gap-3">
+              <h3 class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">Recent Simulated Exam Attempts</h3>
+              <div id="exam-history-list" class="flex flex-col gap-2">
+                <span class="font-body text-body-sm text-light-outline dark:text-dark-outline">No simulated exams taken yet.</span>
+              </div>
+            </div>
+          </section>
+
+          <section id="panel-weakness" class="lab-panel hidden flex-col gap-gutter-lg">
+            <div class="rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">AI Weakness Detector</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Analyzes your simulated exams, practice quizzes, chat history, and any difficult problems you paste below.</p>
+              </div>
+              <textarea id="weakness-notes-input" rows="3" placeholder="Optional: paste topics you struggle with or wrong answers you got on homework/tests..." class="w-full rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant px-3.5 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary dark:focus:ring-dark-primary"></textarea>
+              <div class="flex justify-end">
+                <button id="weakness-scan-btn" type="button" class="inline-flex items-center gap-2 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container px-5 py-2.5 font-label text-label-md hover:opacity-90">
+                  <span class="material-symbols-outlined text-[18px]">troubleshoot</span>
+                  <span>Run AI Weakness Scan</span>
+                </button>
+              </div>
+              <div id="weakness-error" class="hidden rounded-lg bg-light-error-container/30 dark:bg-dark-error-container/30 px-3.5 py-2 font-body text-body-sm text-light-error dark:text-dark-error"></div>
+            </div>
+
+            <div id="weakness-results" class="hidden flex-col gap-gutter-md"></div>
+          </section>
+
+          <section id="panel-revision" class="lab-panel hidden flex-col gap-gutter-lg">
+            <div class="rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Smart Revision Predictor</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Predicts memory decay and revision urgency from your deadlines, quiz accuracy, exam history, and study recency.</p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Target Exam Window (optional)</span>
+                  <input id="revision-date-input" type="text" placeholder="e.g., Finals in 5 days, Next Monday" class="rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant px-3 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Priority Subjects (optional)</span>
+                  <input id="revision-topics-input" type="text" placeholder="e.g., Linear Algebra, Thermodynamics, Algorithms" class="rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant px-3 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                </label>
+              </div>
+              <div class="flex justify-end">
+                <button id="revision-predict-btn" type="button" class="inline-flex items-center gap-2 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container px-5 py-2.5 font-label text-label-md hover:opacity-90">
+                  <span class="material-symbols-outlined text-[18px]">event_repeat</span>
+                  <span>Predict Revision Schedule</span>
+                </button>
+              </div>
+              <div id="revision-error" class="hidden rounded-lg bg-light-error-container/30 dark:bg-dark-error-container/30 px-3.5 py-2 font-body text-body-sm text-light-error dark:text-dark-error"></div>
+            </div>
+
+            <div id="revision-results" class="hidden flex-col gap-gutter-md"></div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/shared.js"></script>
+  <script src="/js/study-lab.js"></script>
+</body></html>

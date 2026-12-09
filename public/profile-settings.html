@@ -1,0 +1,486 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScholarAI — Student Profile &amp; Settings</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#2563EB',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#495C95',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#ACBFFF',
+        'light-on-secondary-container': '#394C84',
+        'light-tertiary': '#943700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BC4800',
+        'light-on-tertiary-container': '#FFEDE6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E2ED',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C6D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B4C5FF',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#182D63',
+        'dark-secondary-container': '#33467E',
+        'dark-on-secondary-container': '#A4B6F5',
+        'dark-tertiary': '#FFB596',
+        'dark-on-tertiary': '#581E00',
+        'dark-tertiary-container': '#BC4800',
+        'dark-on-tertiary-container': '#FFEDE6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E2ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F27',
+        'dark-surface-container-high': '#282A32',
+        'dark-surface-container-highest': '#32343D',
+        'dark-on-surface': '#E1E2ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E1E2ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#0053DB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'code': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'code-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(141, 144, 160, 0.25); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(141, 144, 160, 0.45); }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary-container dark:selection:bg-dark-primary-container selection:text-light-on-primary-container dark:selection:text-dark-on-primary-container">
+
+  <div id="app-shell" class="min-h-screen flex bg-light-surface dark:bg-dark-surface">
+    <div id="sidebar-backdrop" class="fixed inset-0 z-30 bg-black/50 hidden md:hidden" aria-hidden="true"></div>
+
+    <aside id="sidebar" aria-label="Study workspace navigation" class="fixed md:sticky top-0 left-0 z-40 h-screen w-[264px] shrink-0 flex flex-col justify-between bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-r border-light-outline-variant/40 dark:border-dark-outline-variant/40 transition-transform duration-surface-enter ease-surface-enter -translate-x-full md:translate-x-0">
+      <div class="flex flex-col flex-1 min-h-0">
+        <div class="flex items-center justify-between px-gutter-md py-3.5">
+          <a href="/" class="inline-flex items-center gap-2 text-light-on-surface dark:text-dark-on-surface hover:opacity-90 rounded-lg px-1 py-0.5">
+            <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" style="font-variation-settings: 'FILL' 1;">school</span>
+            <span class="font-headline text-title-md tracking-tight">ScholarAI</span>
+          </a>
+
+          <div class="flex items-center gap-1">
+            <a href="/" aria-label="Search conversations" class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+              <span class="material-symbols-outlined text-[18px]">search</span>
+            </a>
+            <button id="collapse-sidebar-btn" type="button" aria-label="Toggle sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+              <span class="material-symbols-outlined text-[18px]">dock_to_right</span>
+            </button>
+          </div>
+        </div>
+
+        <nav class="px-gutter-sm flex flex-col gap-0.5" aria-label="Primary tools">
+          <a href="/" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_square</span>
+            <span>New chat</span>
+          </a>
+
+          <a href="/study-hub.html" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+            <span>Study Hub</span>
+          </a>
+
+          <a href="/study-lab.html" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
+            <span>AI Study Lab</span>
+          </a>
+
+          <a href="/quiz-progress.html" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">quiz</span>
+            <span>Quiz &amp; Progress</span>
+          </a>
+
+          <a href="/profile-settings.html" aria-current="page" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">settings</span>
+            <span>Profile &amp; Settings</span>
+          </a>
+        </nav>
+
+        <div class="flex-1 overflow-y-auto px-gutter-sm py-gutter-md flex flex-col gap-gutter-lg">
+          <section aria-labelledby="pinned-heading">
+            <h2 id="pinned-heading" class="px-3 mb-1.5 font-label text-label-md text-light-outline dark:text-dark-outline">Saved Chats</h2>
+            <ul id="sidebar-saved-chats" class="flex flex-col gap-0.5"></ul>
+          </section>
+        </div>
+      </div>
+
+      <div class="p-gutter-sm border-t border-light-outline-variant/30 dark:border-dark-outline-variant/30 flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-2.5 px-2 py-1.5 rounded-lg bg-light-surface-container dark:bg-dark-surface-container">
+          <div data-profile-initials class="w-8 h-8 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center font-label text-label-md shrink-0">AR</div>
+          <div class="min-w-0 flex-1">
+            <p id="sidebar-user-name" data-profile-name class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface truncate">Alex Rivera</p>
+            <p data-profile-tier class="font-body text-body-sm text-light-outline dark:text-dark-outline truncate">Student · Free</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 min-h-screen flex flex-col bg-light-surface dark:bg-dark-surface">
+      <header class="sticky top-0 z-20 flex items-center justify-between px-gutter-md md:px-gutter-lg py-3 bg-light-surface/95 dark:bg-dark-surface/95 border-b border-light-outline-variant/30 dark:border-dark-outline-variant/30">
+        <div class="flex items-center gap-2">
+          <button id="expand-sidebar-btn" type="button" aria-label="Open sidebar" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+          <span class="font-title text-title-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap">Profile &amp; Settings</span>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <a href="/" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant px-3.5 py-1.5 font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chat_bubble</span>
+            <span>Tutor Chat</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 px-gutter-md md:px-gutter-xl py-gutter-lg">
+        <div class="max-w-3xl mx-auto flex flex-col gap-gutter-lg pb-12">
+
+          <div id="save-toast" role="status" class="hidden items-center justify-between rounded-lg bg-success/15 border border-success/40 px-4 py-3 text-success">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[18px]">check_circle</span>
+              <span class="font-label text-label-lg">Student profile and study preferences saved.</span>
+            </div>
+            <button id="dismiss-toast-btn" type="button" aria-label="Dismiss notification" class="text-success hover:opacity-80">
+              <span class="material-symbols-outlined text-[18px]">close</span>
+            </button>
+          </div>
+
+          <section aria-labelledby="profile-heading" class="rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-4">
+                <div data-profile-initials class="w-16 h-16 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center font-headline text-headline-md shrink-0">AR</div>
+                <div class="flex flex-col gap-0.5">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h1 id="profile-heading" data-profile-name class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Alex Rivera</h1>
+                    <span data-profile-tier class="inline-flex items-center rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container px-2.5 py-0.5 font-label text-label-sm">Student · Free</span>
+                  </div>
+                  <p id="profile-major-subtitle" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    Computer Science &amp; Applied Math
+                  </p>
+                </div>
+              </div>
+
+              <button id="save-profile-btn" type="button" class="inline-flex items-center justify-center gap-2 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container px-5 py-2.5 font-label text-label-lg transition-opacity duration-state-change hover:opacity-90 shrink-0 whitespace-nowrap">
+                <span>Save changes</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-2 border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Display name</span>
+                <input id="input-display-name" type="text" value="Alex Rivera" class="w-full rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface px-3.5 py-2 font-body text-body-md focus:outline-none focus:ring-2 focus:ring-light-primary dark:focus:ring-dark-primary">
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Major &amp; track</span>
+                <input id="input-major" type="text" value="Computer Science &amp; Applied Math" class="w-full rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface px-3.5 py-2 font-body text-body-md focus:outline-none focus:ring-2 focus:ring-light-primary dark:focus:ring-dark-primary">
+              </label>
+            </div>
+          </section>
+
+          <section aria-labelledby="tutor-prefs-heading" class="rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 id="tutor-prefs-heading" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">
+              Academic &amp; Tutor Preferences
+            </h2>
+
+            <div class="flex flex-col divide-y divide-light-outline-variant/40 dark:divide-dark-outline-variant/40 pt-2">
+              <div class="flex items-center justify-between gap-4 py-3">
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">Default to Step-by-Step "Think" Mode</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Show collapsible derivations and intermediate proof steps automatically.</span>
+                </div>
+                <button id="think-switch-btn" type="button" role="switch" aria-checked="false" class="settings-toggle relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest transition-colors duration-state-change" aria-label="Toggle Step-by-Step Think Mode">
+                  <span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow transition duration-state-change mt-0.5 ml-0.5"></span>
+                </button>
+              </div>
+
+              <div class="flex items-center justify-between gap-4 py-3">
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">Preferred Citation Format</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Used when checking essays and generating bibliography entries.</span>
+                </div>
+                <select id="citation-format-select" aria-label="Preferred citation format" class="rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-light-primary dark:focus:ring-dark-primary">
+                  <option value="apa7">APA 7th Edition</option>
+                  <option value="mla9">MLA 9th Edition</option>
+                  <option value="ieee">IEEE</option>
+                  <option value="chicago">Chicago 17th</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <section aria-labelledby="appearance-heading" class="rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg flex flex-col gap-gutter-sm">
+            <h2 id="appearance-heading" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">
+              Appearance &amp; Study Reminders
+            </h2>
+
+            <div class="flex flex-col divide-y divide-light-outline-variant/40 dark:divide-dark-outline-variant/40">
+              <div class="flex items-center justify-between gap-4 py-3">
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">Dark Study Mode</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Switch between low-glare dark slate and crisp daylight surfaces.</span>
+                </div>
+                <button id="theme-switch-btn" type="button" role="switch" aria-checked="true" class="settings-toggle relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-light-primary-container dark:bg-dark-primary-container transition-colors duration-state-change" aria-label="Toggle Dark Study Mode">
+                  <span class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow transition duration-state-change mt-0.5 ml-0.5"></span>
+                </button>
+              </div>
+
+              <div class="flex items-center justify-between gap-4 py-3">
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">Daily Study Streak Reminders</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Keep gentle study reminder prompts active in your workspace.</span>
+                </div>
+                <button id="reminders-switch-btn" type="button" role="switch" aria-checked="true" class="settings-toggle relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-light-primary-container dark:bg-dark-primary-container transition-colors duration-state-change" aria-label="Toggle Daily Study Streak Reminders">
+                  <span class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow transition duration-state-change mt-0.5 ml-0.5"></span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section aria-labelledby="danger-heading" class="rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-error/40 dark:border-dark-error/40 p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-1">
+              <h2 id="danger-heading" class="font-headline text-title-md text-light-error dark:text-dark-error">
+                Data &amp; Account Reset
+              </h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Clearing your study history removes all conversations, mind maps, exam attempts, and quiz progress logs permanently from the database.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <button id="clear-history-btn" type="button" class="rounded-full border border-light-error dark:border-dark-error text-light-error dark:text-dark-error px-4 py-2 font-label text-label-md hover:bg-light-error-container/20 dark:hover:bg-dark-error-container/20 transition-colors duration-state-change">
+                Clear study history
+              </button>
+              <span id="clear-history-status" class="hidden font-body text-body-sm text-light-error dark:text-dark-error">
+                Click again to confirm clearing all history.
+              </span>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/shared.js"></script>
+  <script>
+    (function () {
+      const { applyTheme, apiFetch, setupSidebarShell, syncProfileHeaderAndTheme, loadSidebarPinnedLinks } = window.ScholarShared;
+
+      setupSidebarShell();
+      loadSidebarPinnedLinks('sidebar-saved-chats');
+
+      const saveToast = document.getElementById('save-toast');
+      const saveProfileBtn = document.getElementById('save-profile-btn');
+      const dismissToastBtn = document.getElementById('dismiss-toast-btn');
+      const displayNameInput = document.getElementById('input-display-name');
+      const majorInput = document.getElementById('input-major');
+      const majorSubtitle = document.getElementById('profile-major-subtitle');
+      const citationSelect = document.getElementById('citation-format-select');
+      const thinkSwitchBtn = document.getElementById('think-switch-btn');
+      const themeSwitchBtn = document.getElementById('theme-switch-btn');
+      const remindersSwitchBtn = document.getElementById('reminders-switch-btn');
+      const clearHistoryBtn = document.getElementById('clear-history-btn');
+      const clearHistoryStatus = document.getElementById('clear-history-status');
+      let clearArmed = false;
+
+      function setSwitchState(sw, checked) {
+        sw.setAttribute('aria-checked', checked ? 'true' : 'false');
+        const knob = sw.querySelector('span');
+        if (checked) {
+          sw.classList.remove('bg-light-surface-container-highest', 'dark:bg-dark-surface-container-highest');
+          sw.classList.add('bg-light-primary-container', 'dark:bg-dark-primary-container');
+          knob.classList.add('translate-x-5');
+        } else {
+          sw.classList.remove('bg-light-primary-container', 'dark:bg-dark-primary-container');
+          sw.classList.add('bg-light-surface-container-highest', 'dark:bg-dark-surface-container-highest');
+          knob.classList.remove('translate-x-5');
+        }
+      }
+
+      document.querySelectorAll('.settings-toggle').forEach(function (sw) {
+        sw.addEventListener('click', function () {
+          const checked = sw.getAttribute('aria-checked') === 'true';
+          const next = !checked;
+          setSwitchState(sw, next);
+          if (sw === themeSwitchBtn) {
+            applyTheme(next);
+          }
+        });
+      });
+
+      saveProfileBtn.addEventListener('click', async function () {
+        saveProfileBtn.disabled = true;
+        try {
+          const payload = {
+            displayName: displayNameInput.value.trim() || 'Alex Rivera',
+            major: majorInput.value.trim() || 'Computer Science & Applied Math',
+            defaultThinkMode: thinkSwitchBtn.getAttribute('aria-checked') === 'true',
+            citationFormat: citationSelect.value,
+            darkMode: themeSwitchBtn.getAttribute('aria-checked') === 'true',
+            streakReminders: remindersSwitchBtn.getAttribute('aria-checked') === 'true',
+          };
+          const { profile } = await apiFetch('/api/profile', {
+            method: 'PUT',
+            body: JSON.stringify(payload),
+          });
+          majorSubtitle.textContent = profile.major;
+          await syncProfileHeaderAndTheme();
+          saveToast.classList.remove('hidden');
+          saveToast.classList.add('flex');
+        } finally {
+          saveProfileBtn.disabled = false;
+        }
+      });
+
+      dismissToastBtn.addEventListener('click', function () {
+        saveToast.classList.add('hidden');
+        saveToast.classList.remove('flex');
+      });
+
+      clearHistoryBtn.addEventListener('click', async function () {
+        if (!clearArmed) {
+          clearArmed = true;
+          clearHistoryStatus.classList.remove('hidden');
+          clearHistoryBtn.textContent = 'Confirm clear history';
+        } else {
+          clearArmed = false;
+          await apiFetch('/api/reset-all', { method: 'POST' });
+          clearHistoryStatus.textContent = 'All conversations and study progress cleared.';
+          clearHistoryBtn.textContent = 'Cleared';
+          clearHistoryBtn.disabled = true;
+          clearHistoryBtn.classList.add('opacity-50', 'cursor-not-allowed');
+          loadSidebarPinnedLinks('sidebar-saved-chats');
+        }
+      });
+
+      async function init() {
+        const profile = await syncProfileHeaderAndTheme();
+        if (profile) {
+          displayNameInput.value = profile.displayName;
+          majorInput.value = profile.major;
+          majorSubtitle.textContent = profile.major;
+          citationSelect.value = profile.citationFormat || 'apa7';
+          setSwitchState(thinkSwitchBtn, profile.defaultThinkMode);
+          setSwitchState(themeSwitchBtn, profile.darkMode);
+          setSwitchState(remindersSwitchBtn, profile.streakReminders);
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body></html>
